@@ -1,0 +1,24 @@
+---
+layout: default
+title: Home
+---
+<section class="home-hero">
+  <div class="wrap">
+    <div class="eyebrow">{{ site.author }}</div>
+    <h1>{{ site.title }}</h1>
+    <p class="lede">{{ site.tagline }}. New posts as things ship, each one read, tested where possible and explained for people who build with AI.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="cards">
+    {% for post in site.posts %}
+    <a class="card" href="{{ post.url | relative_url }}">
+      <div class="tags">{% for t in post.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+      <h3>{{ post.title }}</h3>
+      <p>{{ post.description }}</p>
+      <div class="meta"><time>{{ post.date | date: "%b %-d, %Y" }}</time><span class="dot">&middot;</span><span>{{ post.read_minutes }} min read</span></div>
+    </a>
+    {% endfor %}
+  </div>
+</section>

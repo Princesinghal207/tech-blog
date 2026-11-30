@@ -3,6 +3,8 @@ layout: post
 title: "llm.asm: Running an LLM Inference Engine Written in Pure x86-64 NASM"
 date: 2026-11-30
 description: "A look at llm.asm, a zero-dependency project that implements Qwen3-0.6B inference, a bootable OS, and a GPT trainer entirely in raw x86-64 assembly."
+tags: [agentic-ai, llm, inference]
+read_minutes: 6
 source: https://github.com/alesha-pro/llm.asm
 ---
 

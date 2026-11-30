@@ -1,6 +1,34 @@
 ---
 layout: default
 ---
-<h1>{{ page.title }}</h1>
-<p class="meta">{{ page.date | date: "%B %-d, %Y" }}{% if page.source %} · <a href="{{ page.source }}">source</a>{% endif %}</p>
-{{ content }}
+<article class="post">
+  <header class="hero">
+    <div class="wrap narrow">
+      <div class="tags">{% for t in page.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+      <h1>{{ page.title }}</h1>
+      <p class="lede">{{ page.description }}</p>
+      <div class="meta">
+        <span class="avatar">PS</span>
+        <span class="who">{{ site.author }}</span>
+        <span class="dot">&middot;</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+        <span class="dot">&middot;</span>
+        <span>{{ page.read_minutes }} min read</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <aside class="toc" id="toc" aria-label="Table of contents">
+      <div class="toc-title">On this page</div>
+      <ul></ul>
+    </aside>
+    <div class="content" id="content">
+      {{ content }}
+      <div class="post-foot">
+        {% if page.source %}<a class="btn" href="{{ page.source }}">View the source</a>{% endif %}
+        <a class="btn ghost" href="{{ '/' | relative_url }}">All posts</a>
+      </div>
+    </div>
+  </div>
+</article>
