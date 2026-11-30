@@ -1,5 +1,13 @@
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+const dark = document.documentElement.dataset.theme === "dark";
+const tbtn = document.getElementById("theme-toggle");
+if (tbtn) {
+  tbtn.textContent = dark ? "Light" : "Dark";
+  tbtn.addEventListener("click", () => {
+    try { localStorage.setItem("theme", dark ? "light" : "dark"); } catch (e) {}
+    location.reload();
+  });
+}
 const content = document.getElementById("content");
 
 /* reading progress bar */
