@@ -1,0 +1,5 @@
+title: "Prince's Tech Notes"
+author: "Prince Singhal"
+baseurl: "/tech-blog"
+permalink: /posts/:title/
+markdown: kramdown
