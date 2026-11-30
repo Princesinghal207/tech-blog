@@ -230,7 +230,7 @@ a:hover { color: var(--accent-2); }
   position: absolute; top: 12px; left: 16px; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase;
   color: var(--accent-ink); background: var(--accent-soft); border: 1px solid var(--accent-line); padding: 3px 10px; border-radius: 999px;
 }
-.diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.diagram svg { display: block; margin: 0 auto; max-width: 100%; min-width: 520px; height: auto; }
 .diagram .mermaid-src { display: none; }
 
 /* edges flow like moving current; nodes fade in one after another */
